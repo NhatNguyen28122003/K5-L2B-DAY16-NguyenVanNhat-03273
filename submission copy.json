@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOM-03273",
+  "track": "B",
+  "status": "completed",
+  "protocol": {
+    "pool": "coco-val2017-person-umbrella-100img-seed42-a8814a0c2619",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Lọc metadata từ YOLO prelabel (yolo11s.pt, conf≥0.25): có person và umbrella, xếp theo min(conf)",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Tách mô tả thành tiêu chí C1–C4: hình học YOLO (người cầm ô) + CLIP zero-shot (openai/clip-vit-base-patch32) cho bối cảnh và hành động",
+      "seed": null
+    },
+    "split_rule": "Chốt kho trước khi tìm: 35 ảnh COCO val2017 có person+umbrella và 65 ảnh có person không umbrella, random.Random(42). Nhãn COCO chỉ dùng để dựng kho, không dùng để xếp hạng hay xác minh.",
+    "verification_rule": "Xem từng ảnh, đúng khi thỏa cả C1–C4: C1: Có ít nhất một người nhìn thấy rõ. C2: Có một chiếc ô đang được chính người đó cầm hoặc che trên đầu (không phải ô che bàn, ô bãi biển cắm cố định). C3: Bối cảnh là đường phố, vỉa hè hoặc lối đi ngoài trời (không phải bãi biển, sân, quán, trong nhà). C4: Người đó đang đi hoặc đứng trên đường (không ngồi, không nằm).",
+    "k": 10,
+    "scenario": "Một người đang đi trên đường hoặc vỉa hè và tự cầm một chiếc ô."
+  }
+}
